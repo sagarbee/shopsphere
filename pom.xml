@@ -9,9 +9,14 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.shopsphere</groupId>
-	<artifactId>shopsphere</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
-	<name/>
+	<artifactId>shopsphere-parent</artifactId>
+	<version>1.0.0</version>
+	<packaging>pom</packaging>
+	<name>ShopSphere</name>
+	<modules>
+		<module>auth-service</module>
+	</modules>
+
 	<description/>
 	<url/>
 	<licenses>
