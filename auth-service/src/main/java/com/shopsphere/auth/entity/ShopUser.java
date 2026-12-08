@@ -42,6 +42,7 @@ public class ShopUser {
         this.password = password;
     }
 
+    @PrePersist
     protected void onCreate(){
         createdAt = LocalDateTime.now();
     }

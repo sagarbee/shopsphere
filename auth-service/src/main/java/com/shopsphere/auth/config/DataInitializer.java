@@ -21,7 +21,7 @@ public class DataInitializer {
             roles.findByName("ROLE_CUSTOMER").orElseGet(()->
                     roles.save(new Role("ROLE_CUSTOMER")));
 
-            Role adminRole = roles.findByName("ROLE_ADMIN").orElseGet(roles.save(new Role("ROLE_ADMIN")));
+            Role adminRole = roles.findByName("ROLE_ADMIN").orElseGet(() ->roles.save(new Role("ROLE_ADMIN")));
 
             if (!user.existsByEmailIgnoreCase(adminEmail)){
                 ShopUser admin = new ShopUser(adminEmail,encoder.encode(adminPassword));
