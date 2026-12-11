@@ -1,10 +1,13 @@
 package com.shopsphere.product.controller;
 
 
+import com.shopsphere.product.dto.PageResponse;
 import com.shopsphere.product.dto.ProductRequest;
 import com.shopsphere.product.dto.ProductResponse;
 import com.shopsphere.product.service.ProductService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,9 +23,15 @@ public class ProductController {
         this.productService = productService;
     }
 
-    @GetMapping
+/*    @GetMapping
     public List<ProductResponse> list() {
         return productService.list();
+    }*/
+
+    @GetMapping
+    public PageResponse<ProductResponse> search(@RequestParam(required = false) String name,
+                                                @PageableDefault(size = 10,sort = "id")Pageable pageable){
+        return productService.search(name, pageable);
     }
 
     @GetMapping("/{id}")

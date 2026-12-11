@@ -1,9 +1,12 @@
 package com.shopsphere.product.service;
 
+import com.shopsphere.product.dto.PageResponse;
 import com.shopsphere.product.dto.ProductRequest;
 import com.shopsphere.product.dto.ProductResponse;
 import com.shopsphere.product.entity.Product;
 import com.shopsphere.product.repository.ProductRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,9 +30,17 @@ public class ProductService {
         return toResponse(saved);
     }
 
-    @Transactional(readOnly = true)
+/*    @Transactional(readOnly = true)
     public List<ProductResponse> list() {
         return products.findByActiveTrue().stream().map(this::toResponse).toList();
+    }*/
+
+    @Transactional(readOnly = true)
+    public PageResponse<ProductResponse> search(String name, Pageable pageable){
+        Page<Product> page = (name == null || name.isBlank())
+                ?products.findByActiveTrue(pageable)
+                :products.findByActiveTrueAndNameContainingIgnoreCase(name.trim(), pageable);
+        return PageResponse.from(page.map(this::toResponse));
     }
 
     @Transactional(readOnly = true)
