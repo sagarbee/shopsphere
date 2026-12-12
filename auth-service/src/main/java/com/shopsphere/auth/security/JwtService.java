@@ -1,5 +1,6 @@
 package com.shopsphere.auth.security;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.JwsHeader;
@@ -17,7 +18,7 @@ public class JwtService {
     private final JwtEncoder jwtEncoder;
     private final long expirationMs;
 
-    public JwtService(JwtEncoder jwtEncoder, long expirationMs) {
+    public JwtService(JwtEncoder jwtEncoder,@Value("${app.jwt.expiration}") long expirationMs) {
         this.jwtEncoder = jwtEncoder;
         this.expirationMs = expirationMs;
     }

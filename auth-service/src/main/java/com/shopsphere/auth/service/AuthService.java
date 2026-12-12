@@ -1,7 +1,8 @@
-package com.shopsphere.auth.security;
+package com.shopsphere.auth.service;
 
 import com.shopsphere.auth.dto.LoginRequest;
 import com.shopsphere.auth.dto.LoginResponse;
+import com.shopsphere.auth.security.JwtService;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;

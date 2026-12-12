@@ -4,7 +4,7 @@ import com.shopsphere.auth.dto.LoginRequest;
 import com.shopsphere.auth.dto.LoginResponse;
 import com.shopsphere.auth.dto.RegisterRequest;
 import com.shopsphere.auth.dto.RegisterResponse;
-import com.shopsphere.auth.security.AuthService;
+import com.shopsphere.auth.service.AuthService;
 import com.shopsphere.auth.service.RegistrationService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
