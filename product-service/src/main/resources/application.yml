@@ -12,6 +12,14 @@ spring:
     hibernate:
       ddl-auto: update
     open-in-view: false
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  cache:
+    type: redis
+    time-to-live: 10m
+    cache-null-values: false
 
 app:
   jwt:

@@ -5,6 +5,8 @@ import com.shopsphere.product.dto.ProductRequest;
 import com.shopsphere.product.dto.ProductResponse;
 import com.shopsphere.product.entity.Product;
 import com.shopsphere.product.repository.ProductRepository;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -18,6 +20,8 @@ import java.util.List;
 @Service
 @Transactional
 public class ProductService {
+
+    public static final String CACHE = "products";
 
     private final ProductRepository products;
 
@@ -43,17 +47,20 @@ public class ProductService {
         return PageResponse.from(page.map(this::toResponse));
     }
 
+    @Cacheable(cacheNames = CACHE, key = "#id")
     @Transactional(readOnly = true)
     public ProductResponse getById(Long id) {
         return toResponse(findActive(id));
     }
 
+    @CacheEvict(cacheNames = CACHE, key = "#id")
     public ProductResponse update(Long id, ProductRequest request) {
         Product product = findActive(id);
         product.updateDetails(request.name(), request.description(), request.price(), request.stockQuantity());
         return toResponse(product);
     }
 
+    @CacheEvict(cacheNames = CACHE, key = "#id")
     public void deactivate(Long id) {
         findActive(id).deactivate();
     }

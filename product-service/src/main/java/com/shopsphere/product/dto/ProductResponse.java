@@ -1,5 +1,6 @@
 package com.shopsphere.product.dto;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -11,5 +12,5 @@ public record ProductResponse(
         Integer stockQuantity,
         boolean active,
         LocalDateTime createdAt
-) {
+) implements Serializable {
 }
