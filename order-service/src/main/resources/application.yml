@@ -4,14 +4,14 @@ server:
 spring:
   application:
     name: order-service
-    datasource:
-      url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3036}/shopsphere_order?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
-      username: ${DB_USER:springuser}
-      password: ${DB_PASSWORD:springpass}
-    jpa:
-      hibernate:
-        ddl-auto: update
-      open-in-view: false
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/shopsphere_order?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USER:springuser}
+    password: ${DB_PASSWORD:springpass}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
 
 app:
   jwt:
