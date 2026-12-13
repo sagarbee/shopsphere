@@ -1,11 +1,11 @@
-package com.shopsphere.order.auth.service;
+package com.shopsphere.auth.service;
 
-import com.shopsphere.order.auth.dto.RegisterRequest;
-import com.shopsphere.order.auth.dto.RegisterResponse;
-import com.shopsphere.order.auth.entity.Role;
-import com.shopsphere.order.auth.entity.ShopUser;
-import com.shopsphere.order.auth.repository.RoleRepository;
-import com.shopsphere.order.auth.repository.ShopUserRepository;
+import com.shopsphere.auth.dto.RegisterRequest;
+import com.shopsphere.auth.dto.RegisterResponse;
+import com.shopsphere.auth.entity.Role;
+import com.shopsphere.auth.entity.ShopUser;
+import com.shopsphere.auth.repository.RoleRepository;
+import com.shopsphere.auth.repository.ShopUserRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;

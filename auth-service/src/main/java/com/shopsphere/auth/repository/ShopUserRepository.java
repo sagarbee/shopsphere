@@ -1,6 +1,6 @@
-package com.shopsphere.order.auth.repository;
+package com.shopsphere.auth.repository;
 
-import com.shopsphere.order.auth.entity.ShopUser;
+import com.shopsphere.auth.entity.ShopUser;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 

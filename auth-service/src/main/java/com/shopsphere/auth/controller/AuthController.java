@@ -1,11 +1,11 @@
-package com.shopsphere.order.auth.controller;
+package com.shopsphere.auth.controller;
 
-import com.shopsphere.order.auth.dto.LoginRequest;
-import com.shopsphere.order.auth.dto.LoginResponse;
-import com.shopsphere.order.auth.dto.RegisterRequest;
-import com.shopsphere.order.auth.dto.RegisterResponse;
-import com.shopsphere.order.auth.service.AuthService;
-import com.shopsphere.order.auth.service.RegistrationService;
+import com.shopsphere.auth.dto.LoginRequest;
+import com.shopsphere.auth.dto.LoginResponse;
+import com.shopsphere.auth.dto.RegisterRequest;
+import com.shopsphere.auth.dto.RegisterResponse;
+import com.shopsphere.auth.service.AuthService;
+import com.shopsphere.auth.service.RegistrationService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;

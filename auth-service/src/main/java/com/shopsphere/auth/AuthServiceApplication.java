@@ -1,4 +1,4 @@
-package com.shopsphere.order.auth;
+package com.shopsphere.auth;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

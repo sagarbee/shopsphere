@@ -1,9 +1,9 @@
-package com.shopsphere.order.auth.config;
+package com.shopsphere.auth.config;
 
-import com.shopsphere.order.auth.entity.Role;
-import com.shopsphere.order.auth.entity.ShopUser;
-import com.shopsphere.order.auth.repository.RoleRepository;
-import com.shopsphere.order.auth.repository.ShopUserRepository;
+import com.shopsphere.auth.entity.Role;
+import com.shopsphere.auth.entity.ShopUser;
+import com.shopsphere.auth.repository.RoleRepository;
+import com.shopsphere.auth.repository.ShopUserRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;

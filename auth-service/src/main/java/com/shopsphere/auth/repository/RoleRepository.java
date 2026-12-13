@@ -1,6 +1,6 @@
-package com.shopsphere.order.auth.repository;
+package com.shopsphere.auth.repository;
 
-import com.shopsphere.order.auth.entity.Role;
+import com.shopsphere.auth.entity.Role;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

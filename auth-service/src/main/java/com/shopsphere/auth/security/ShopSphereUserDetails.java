@@ -1,4 +1,4 @@
-package com.shopsphere.order.auth.security;
+package com.shopsphere.auth.security;
 
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;

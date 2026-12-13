@@ -1,7 +1,7 @@
-package com.shopsphere.order.auth.security;
+package com.shopsphere.auth.security;
 
-import com.shopsphere.order.auth.entity.ShopUser;
-import com.shopsphere.order.auth.repository.ShopUserRepository;
+import com.shopsphere.auth.entity.ShopUser;
+import com.shopsphere.auth.repository.ShopUserRepository;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;

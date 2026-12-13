@@ -1,4 +1,4 @@
-package com.shopsphere.order.auth.security;
+package com.shopsphere.auth.security;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.GrantedAuthority;
