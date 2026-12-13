@@ -1,0 +1,26 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: order-service
+    datasource:
+      url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3036}/shopsphere_order?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+      username: ${DB_USER:springuser}
+      password: ${DB_PASSWORD:springpass}
+    jpa:
+      hibernate:
+        ddl-auto: update
+      open-in-view: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:1ZhCL1UkXSe/Thkok5AnMWhCCxVGj5t3ZdukZDmRn9Y=}
+  product-service:
+    url: ${PRODUCT_SERVICE_URL:http://localhost:8082}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
