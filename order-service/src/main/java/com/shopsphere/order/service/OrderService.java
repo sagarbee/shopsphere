@@ -4,24 +4,32 @@ import com.shopsphere.order.client.ProductClient;
 import com.shopsphere.order.dto.*;
 import com.shopsphere.order.entity.Order;
 import com.shopsphere.order.entity.OrderItem;
+import com.shopsphere.order.event.OrderCreatedEvent;
 import com.shopsphere.order.repository.OrderRepository;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionOperations;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 @Service
 public class OrderService {
     private final OrderRepository orders;
     private final ProductClient productClient;
+    private final ApplicationEventPublisher event;
+    private final TransactionOperations tx;
 
-    public OrderService(OrderRepository orders, ProductClient productClient) {
+    public OrderService(OrderRepository orders, ProductClient productClient, ApplicationEventPublisher event, TransactionOperations tx) {
         this.orders = orders;
         this.productClient = productClient;
+        this.event = event;
+        this.tx = tx;
     }
 
     public OrderResponse placeOrder(String userEmail, CreateOrderRequest request) {
@@ -39,8 +47,21 @@ public class OrderService {
             order.addItem(new OrderItem(product.id(), product.name(), product.price(), quantity));
         });
 
-        Order saved = orders.save(order);
+        //Order saved = orders.save(order);
+
+        Order saved = tx.execute(status -> {
+            Order o = orders.save(order);
+            event.publishEvent(new OrderCreatedEvent(o.getId(),o.getUserEmail(),toEventItems(o)));
+            return o;
+        });
+
         return OrderResponse.from(saved);
+    }
+
+    private List<OrderCreatedEvent.Item> toEventItems(Order order) {
+        return order.getItems().stream()
+                .map(i -> new OrderCreatedEvent.Item(i.getProductId(), i.getQuantity()))
+                .toList();
     }
 
     @Transactional(readOnly = true)
