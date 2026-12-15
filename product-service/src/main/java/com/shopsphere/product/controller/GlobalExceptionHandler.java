@@ -1,4 +1,4 @@
-package com.shopsphere.order.product.controller;
+package com.shopsphere.product.controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;

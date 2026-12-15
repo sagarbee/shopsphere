@@ -1,4 +1,4 @@
-package com.shopsphere.order.product.dto;
+package com.shopsphere.product.dto;
 
 import org.springframework.data.domain.Page;
 

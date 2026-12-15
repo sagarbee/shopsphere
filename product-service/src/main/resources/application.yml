@@ -20,6 +20,11 @@ spring:
     type: redis
     time-to-live: 10m
     cache-null-values: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: product-service
+      auto-offset-reset: earliest
 
 app:
   jwt:

@@ -1,10 +1,10 @@
-package com.shopsphere.order.product.service;
+package com.shopsphere.product.service;
 
-import com.shopsphere.order.product.dto.PageResponse;
-import com.shopsphere.order.product.dto.ProductRequest;
-import com.shopsphere.order.product.dto.ProductResponse;
-import com.shopsphere.order.product.entity.Product;
-import com.shopsphere.order.product.repository.ProductRepository;
+import com.shopsphere.product.dto.PageResponse;
+import com.shopsphere.product.dto.ProductRequest;
+import com.shopsphere.product.dto.ProductResponse;
+import com.shopsphere.product.entity.Product;
+import com.shopsphere.product.repository.ProductRepository;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;

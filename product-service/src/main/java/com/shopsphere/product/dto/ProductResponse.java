@@ -1,4 +1,4 @@
-package com.shopsphere.order.product.dto;
+package com.shopsphere.product.dto;
 
 import java.io.Serializable;
 import java.math.BigDecimal;

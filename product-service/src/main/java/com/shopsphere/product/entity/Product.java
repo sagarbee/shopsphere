@@ -1,4 +1,4 @@
-package com.shopsphere.order.product.entity;
+package com.shopsphere.product.entity;
 
 import jakarta.persistence.*;
 

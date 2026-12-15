@@ -1,10 +1,10 @@
-package com.shopsphere.order.product.controller;
+package com.shopsphere.product.controller;
 
 
-import com.shopsphere.order.product.dto.PageResponse;
-import com.shopsphere.order.product.dto.ProductRequest;
-import com.shopsphere.order.product.dto.ProductResponse;
-import com.shopsphere.order.product.service.ProductService;
+import com.shopsphere.product.dto.PageResponse;
+import com.shopsphere.product.dto.ProductRequest;
+import com.shopsphere.product.dto.ProductResponse;
+import com.shopsphere.product.service.ProductService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
