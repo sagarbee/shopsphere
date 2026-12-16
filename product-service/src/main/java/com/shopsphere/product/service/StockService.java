@@ -2,6 +2,7 @@ package com.shopsphere.product.service;
 
 import com.shopsphere.product.entity.ReservationStatus;
 import com.shopsphere.product.entity.StockReservation;
+import com.shopsphere.product.event.OrderCancelledEvent;
 import com.shopsphere.product.event.OrderCreatedEvent;
 import com.shopsphere.product.event.StockResultEvent;
 import com.shopsphere.product.repository.ProductRepository;
@@ -72,4 +73,14 @@ public class StockService {
         return new StockResultEvent(orderId, ok, ok ? null : "Insufficient stock");
     }
 
+    public void release(OrderCancelledEvent event) {
+        tx.executeWithoutResult(status -> {
+            Optional<StockReservation> reservation = reservations.findById(event.orderId());
+            if (reservation.isPresent() && reservation.get().getStatus() == ReservationStatus.RESERVED) {
+                event.items().forEach(i -> products.increaseStock(i.productId(), i.quantity()));
+                reservation.get().setStatus(ReservationStatus.RELEASED);
+            }
+        });
+        evictFromCache(event.items().stream().map(OrderCreatedEvent.Item::productId).toList());
+    }
 }

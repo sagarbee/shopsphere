@@ -5,6 +5,7 @@ import com.shopsphere.order.dto.*;
 import com.shopsphere.order.entity.Order;
 import com.shopsphere.order.entity.OrderItem;
 import com.shopsphere.order.entity.OrderStatus;
+import com.shopsphere.order.event.OrderCancelledEvent;
 import com.shopsphere.order.event.OrderCreatedEvent;
 import com.shopsphere.order.event.StockResultEvent;
 import com.shopsphere.order.repository.OrderRepository;
@@ -106,5 +107,19 @@ public class OrderService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Order not found: " + id);
         }
         return order;
+    }
+
+    @Transactional
+    public OrderResponse cancel(Long id, String userEmail, boolean admin) {
+        Order order = findVisible(id, userEmail, admin);
+        if (order.getStatus() == OrderStatus.PENDING) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Order is still being processed, try again in a moment");
+        }
+        if (order.getStatus() != OrderStatus.CONFIRMED) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Order cannot be cancelled in status " + order.getStatus());
+        }
+        order.cancel();
+        event.publishEvent(new OrderCancelledEvent(order.getId(), toEventItems(order)));
+        return OrderResponse.from(order);
     }
 }

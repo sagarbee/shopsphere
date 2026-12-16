@@ -1,9 +1,6 @@
 package com.shopsphere.product.messaging;
 
-import com.shopsphere.product.event.EventJson;
-import com.shopsphere.product.event.OrderCreatedEvent;
-import com.shopsphere.product.event.StockResultEvent;
-import com.shopsphere.product.event.Topics;
+import com.shopsphere.product.event.*;
 import com.shopsphere.product.service.StockService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -29,5 +26,12 @@ public class OrderEventsListener {
         log.info("Received order-created for order {}", event.orderId());
         StockResultEvent result = stockService.reserve(event);
         publisher.publish(result);
+    }
+
+    @KafkaListener(topics = Topics.ORDER_CANCELLED)
+    public void onOrderCancelled(String payload) {
+        OrderCancelledEvent event = EventJson.fromJson(payload, OrderCancelledEvent.class);
+        log.info("Received order-cancelled for order {}", event.orderId());
+        stockService.release(event);
     }
 }

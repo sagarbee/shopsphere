@@ -1,6 +1,7 @@
 package com.shopsphere.order.messaging;
 
 import com.shopsphere.order.event.EventJson;
+import com.shopsphere.order.event.OrderCancelledEvent;
 import com.shopsphere.order.event.OrderCreatedEvent;
 import com.shopsphere.order.event.Topics;
 import org.slf4j.Logger;
@@ -23,6 +24,11 @@ public class OrderEventPublisher {
     @TransactionalEventListener
     public void onOrderCreated(OrderCreatedEvent event){
         send(Topics.ORDER_CREATED, event.orderId(), EventJson.toJson(event));
+    }
+
+    @TransactionalEventListener
+    public void onOrderCancelled(OrderCancelledEvent event) {
+        send(Topics.ORDER_CANCELLED, event.orderId(), EventJson.toJson(event));
     }
 
     private void send(String topic, Long orderId, String json){

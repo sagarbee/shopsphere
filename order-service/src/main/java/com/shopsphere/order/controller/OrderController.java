@@ -40,6 +40,11 @@ public class OrderController {
         return orderService.getOrder(id, auth.getName(), isAdmin(auth));
     }
 
+    @PostMapping("/{id}/cancel")
+    public OrderResponse cancel(Authentication auth, @PathVariable Long id) {
+        return orderService.cancel(id, auth.getName(), isAdmin(auth));
+    }
+
     private boolean isAdmin(Authentication auth) {
         return auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
     }
