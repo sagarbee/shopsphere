@@ -4,8 +4,12 @@ import com.shopsphere.order.client.ProductClient;
 import com.shopsphere.order.dto.*;
 import com.shopsphere.order.entity.Order;
 import com.shopsphere.order.entity.OrderItem;
+import com.shopsphere.order.entity.OrderStatus;
 import com.shopsphere.order.event.OrderCreatedEvent;
+import com.shopsphere.order.event.StockResultEvent;
 import com.shopsphere.order.repository.OrderRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -20,6 +24,9 @@ import java.util.Map;
 
 @Service
 public class OrderService {
+
+    private static final Logger LOG = LoggerFactory.getLogger(OrderService.class);
+
     private final OrderRepository orders;
     private final ProductClient productClient;
     private final ApplicationEventPublisher event;
@@ -72,6 +79,24 @@ public class OrderService {
     @Transactional(readOnly = true)
     public OrderResponse getOrder(Long id, String userEmail, boolean admin) {
         return OrderResponse.from(findVisible(id, userEmail, admin));
+    }
+
+    @Transactional
+    public void handleStockResult(StockResultEvent event) {
+        Order order = orders.findById(event.orderId()).orElse(null);
+        if (order == null) {
+            LOG.warn("Stock result for unknown order {}", event.orderId());
+            return;
+        }
+        if (order.getStatus() != OrderStatus.PENDING) {      // duplicate / late message -> ignore (idempotent)
+            return;
+        }
+        if (event.reserved()) {
+            order.confirm();
+        } else {
+            order.reject(event.reason());
+        }
+        LOG.info("Order {} is now {}", order.getId(), order.getStatus());
     }
 
     private Order findVisible(Long id, String userEmail, boolean admin) {
