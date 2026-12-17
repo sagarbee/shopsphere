@@ -27,7 +27,7 @@ public class ProductClient {
 
     public ProductDto getProduct(Long productId){
         try {
-            ProductDto product = client.get().uri("/api/products/dto/{id}", productId).retrieve().body(ProductDto.class);
+            ProductDto product = client.get().uri("/api/products/{id}", productId).retrieve().body(ProductDto.class);
             if (product == null){
                 throw new ResponseStatusException(HttpStatus.BAD_GATEWAY,"Empty response from product service");
             }

@@ -21,11 +21,6 @@ public class ProductController {
         this.productService = productService;
     }
 
-/*    @GetMapping
-    public List<ProductResponse> list() {
-        return productService.list();
-    }*/
-
     @GetMapping
     public PageResponse<ProductResponse> search(@RequestParam(required = false) String name,
                                                 @PageableDefault(size = 10,sort = "id")Pageable pageable){

@@ -18,8 +18,9 @@ spring:
       port: ${REDIS_PORT:6379}
   cache:
     type: redis
-    time-to-live: 10m
-    cache-null-values: false
+    redis:
+      time-to-live: 10m
+      cache-null-values: false
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     consumer:

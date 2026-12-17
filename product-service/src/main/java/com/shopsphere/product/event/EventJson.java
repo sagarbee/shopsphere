@@ -4,7 +4,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 public final class EventJson {
 
-    private static final JsonMapper MAPPER = JsonMapper.builder();
+    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private EventJson(){
 

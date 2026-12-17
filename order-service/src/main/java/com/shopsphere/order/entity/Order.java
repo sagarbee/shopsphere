@@ -43,6 +43,7 @@ public class Order {
         this.userEmail = userEmail;
     }
 
+    @PrePersist
     protected  void onCreate(){
         createdAt = LocalDateTime.now();
     }
